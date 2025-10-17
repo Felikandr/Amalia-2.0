@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Госпожа Амалия</title>
+    <style>
+        /* Базовые стили и переменные */
+        :root {
+            --dark-plum: #1a0f1a;
+            --black: #0d080d;
+            --deep-purple: #2d1b2e;
+            --velvet-pink: #b76e79;
+            --gold: #d4af37;
+            --light-gold: #e6c875;
+            --light-pink: #f8e6e8;
+            --font-strict: 'Playfair Display', 'Times New Roman', serif;
+            --font-elegant: 'Raleway', 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--black) 0%, var(--deep-purple) 100%);
+            color: var(--light-pink);
+            font-family: var(--font-elegant);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M30,30 L70,70 M70,30 L30,70" stroke="%23d4af3720" stroke-width="2"/></svg>');
+        }
+
+        /* Анимации */
+        @keyframes heartbeat {
+            0%, 100% { opacity: 1; transform: translateY(0); }
+            50% { opacity: 0.5; transform: translateY(5px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 20px var(--gold), 0 0 30px var(--velvet-pink); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Шапка */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 2rem;
+            background: rgba(13, 8, 13, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.8rem 2rem;
+            background: rgba(13, 8, 13, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-strict);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+            position: relative;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo::before {
+            content: '👑';
+            margin-right: 8px;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover::before {
+            transform: rotate(15deg);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--light-pink);
+            text-decoration: none;
+            font-family: var(--font-strict);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--gold);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(rgba(13, 8, 13, 0.7), rgba(26, 15, 26, 0.9));
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 65%, rgba(212, 175, 55, 0.1) 100%);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-family: var(--font-strict);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, var(--light-pink), var(--light-gold), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 3s infinite;
+            position: relative;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--light-gold);
+            font-style: italic;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 2rem;
+            font-size: 2rem;
+            animation: heartbeat 2s infinite;
+            cursor: pointer;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-arrow:hover {
+            transform: scale(1.2);
+        }
+
+        /* Раздел "Для близких" */
+        .about {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .section-title {
+            font-family: var(--font-strict);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(26, 15, 26, 0.7);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--gold);
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--light-gold);
+            margin-top: 0.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Основная стилизация для фото-контейнера */
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, var(--deep-purple), var(--black));
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Декоративные элементы для фото-контейнера */
+        .photo-frame {
+            width: 90%;
+            height: 90%;
+            background: linear-gradient(135deg, rgba(26, 15, 26, 0.9), rgba(45, 27, 46, 0.9));
+            border-radius: 5px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(212, 175, 55, 0.1) 100%);
+        }
+
+        .actual-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+            transition: all 0.5s ease;
+            filter: sepia(0.2) brightness(0.9);
+        }
+
+        .actual-photo:hover {
+            filter: sepia(0) brightness(1);
+            transform: scale(1.03);
+        }
+
+        .photo-placeholder {
+            width: 80%;
+            height: 80%;
+            background: linear-gradient(135deg, rgba(13, 8, 13, 0.7), rgba(26, 15, 26, 0.7));
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--light-gold);
+            font-family: var(--font-strict);
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+        }
+
+        .photo-placeholder::before {
+            content: '👑';
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .photo-placeholder-text {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-placeholder-subtext {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Декоративные уголки */
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+        }
+
+        .corner-tl {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-tr {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-bl {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-br {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Хронология */
+        .timeline {
+            padding: 6rem 2rem;
+            background: rgba(13, 8, 13, 0.5);
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin: 3rem 0;
+            position: relative;
+            width: 45%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-marker {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: -10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .timeline-item:hover .timeline-marker {
+            transform: translateY(-50%) scale(1.3);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            left: -10px;
+            right: auto;
+        }
+
+        .timeline-item:last-child .timeline-marker {
+            background: var(--gold);
+            animation: glow 2s infinite;
+            width: 30px;
+            height: 30px;
+        }
+
+        .timeline-content {
+            background: rgba(26, 15, 26, 0.7);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--gold);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-date {
+            font-family: var(--font-strict);
+            color: var(--light-gold);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .timeline-date::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .soon {
+            animation: float 3s ease-in-out infinite;
+            color: var(--gold);
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Призыв к действию */
+        .cta {
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%, rgba(212, 175, 55, 0.05) 100%);
+            z-index: -1;
+        }
+
+        .cta-title {
+            font-family: var(--font-strict);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .cta-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .seal-button {
+            background: linear-gradient(45deg, var(--black), var(--deep-purple));
+            border: 2px solid var(--gold);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: var(--gold);
+            font-family: var(--font-strict);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .seal-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .seal-button:hover::before {
+            left: 100%;
+        }
+
+        .seal-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Подвал */
+        .footer {
+            background: var(--black);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--gold);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .business-email {
+            font-family: 'Courier New', monospace;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .business-email::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .business-email:hover::after {
+            transform: scaleX(1);
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                width: 90%;
+                left: 5% !important;
+            }
+            
+            .timeline-marker {
+                display: none;
+            }
+            
+            .nav {
+                display: none;
+            }
+            .about-image {
+            height:350px;
+}
+            .header {
+                padding: 1rem;
+            }
+        }
+
+        /* Дополнительные элементы интерактива */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: rgba(212, 175, 55, 0.1);
+            font-size: 2rem;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        .cursor-follower.visible {
+            opacity: 0.5;
+        }
+
+        .interactive-card {
+            cursor: pointer;
+        }
+
+        .secret-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(13, 8, 13, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            color: var(--light-gold);
+            font-family: var(--font-strict);
+            text-align: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            max-width: 80%;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .secret-message.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .close-message {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-message:hover {
+            transform: scale(1.2);
+        }
+
+        /* Инструкция по добавлению фото */
+        .photo-instruction {
+            background: rgba(26, 15, 26, 0.8);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            border-left: 3px solid var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .instruction-title {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .instruction-step {
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--gold);
+            color: var(--black);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Новые элементы интерактива */
+        .domination-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            animation: pulseSoft 4s infinite ease-in-out;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: sparkle 2s infinite;
+        }
+
+        .command-text {
+            font-family: var(--font-strict);
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .command-text:hover {
+            opacity: 1;
+        }
+
+        .domination-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform-origin: left;
+            z-index: -1;
+        }
+
+        .domination-circle {
+            position: absolute;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .domination-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+            animation: dominationPulse 2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes dominationPulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+            }
+            
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Эффект следования за курсором -->
+    <div class="cursor-follower"></div>
+
+    <!-- Плавающие элементы -->
+    <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 5%; animation-delay: 0s;">👑</div>
+        <div class="floating-element" style="top: 20%; left: 90%; animation-delay: 2s;">🦊</div>
+        <div class="floating-element" style="top: 50%; left: 10%; animation-delay: 4s;">💕</div>
+        <div class="floating-element" style="top: 70%; left: 85%; animation-delay: 6s;">✨</div>
+        <div class="floating-element" style="top: 85%; left: 15%; animation-delay: 8s;">🎮</div>
+        
+        <!-- Элементы доминирования -->
+        <div class="domination-element" style="top: 30%; left: 20%;"></div>
+        <div class="domination-element" style="top: 60%; left: 80%;"></div>
+        <div class="domination-element" style="top: 80%; left: 40%;"></div>
+    </div>
+
+    <!-- Секретное сообщение -->
+    <div class="secret-message" id="secretMessage">
+        <span class="close-message" id="closeMessage">×</span>
+        <h3>Ты нашел секретное послание!</h3>
+        <p>Госпожа Амалия ценит твою внимательность и настойчивость.</p>
+        <p>Возможно, ты достоин большего, чем кажется на первый взгляд...</p>
+    </div>
+
+    <!-- Шапка -->
+    <header class="header" id="header">
+        <a href="#" class="logo">mrs.amalia</a>
+        <nav class="nav">
+            <a href="#" class="nav-link active">У ног Госпожи</a>
+            <a href="#about" class="nav-link">Познакомиться с Амалией</a>
+            <a href="#timeline" class="nav-link">Мир Амалии</a>
+            <a href="#cta" class="nav-link">Путь Последователя</a>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <h1 class="hero-title">Я Амалия <3<br>Познакомимся поближе?~</h1>
+        <p class="hero-subtitle">Я - строгая и великолепная Госпожа Амалия</p>
+        <div class="scroll-arrow">↓</div>
+    </section>
+
+    <!-- Раздел "Для близких" -->
+    <section id="about" class="about">
+        <h2 class="section-title">Для близких Ами~</h2>
+        <div class="about-content">
+            <div class="about-cards">
+                <div class="card interactive-card" data-secret="1">
+                    <span class="card-icon">👑</span>
+                    <strong>Мне 22.</strong>
+                    <div class="command-text">Возраст, достойный уважения</div>
+                </div>
+                <div class="card interactive-card" data-secret="2">
+                    <span class="card-icon">🎮</span>
+                    <strong>Увлечения:</strong> интересные игры, аниме и разумеется доминирование над моими последователями//~
+                    <div class="command-text">Ты можешь стать частью моих увлечений</div>
+                </div>
+                <div class="card interactive-card" data-secret="3">
+                    <span class="card-icon">✨</span>
+                    <strong>Люблю сочетать в себе хорнявость, милоту и щепотку властности</strong>
+                    <div class="handwritten">🦊 + 💕 + 👑 = 💖</div>
+                    <div class="command-text">Идеальное сочетание для управления тобой</div>
+                </div>
+                
+                <!-- Дополнительная карточка с властным посылом -->
+                <div class="card interactive-card" data-secret="4">
+                    <span class="card-icon">⚜️</span>
+                    <strong>Мое слово - закон для тех, кто решил следовать за мной</strong>
+                    <div class="command-text">Готова ли ты подчиниться?</div>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <div class="photo-frame">
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+                    
+                    <!-- ВАЖНО: ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ССЫЛКУ ВАШЕГО ФОТО -->
+                    <img src="https://i.postimg.cc/W4FxGBZy/20251017-015607.jpg" alt="Госпожа Амалия" class="actual-photo">
+                    
+                    <!-- Этот блок будет скрыт, когда фото загрузится -->
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <div class="photo-placeholder-text">Место для фото Госпожи</div>
+                        <div class="photo-placeholder-subtext">Скоро здесь появится портрет Амалии</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хронология -->
+    <section id="timeline" class="timeline">
+        <h2 class="section-title">Хронология Величества</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">День рождения канала - 15.07.24</div>
+                    <p>Начало пути</p>
+                    <div class="command-text">Ты опоздал на самое начало, но еще можешь наверстать</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">ПреДебют - 23.11.24</div>
+                    <p>Первый шепот</p>
+                    <div class="command-text">Первые шаги к признанию моего величия</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Дебют - <span class="soon">SOON 2025</span></div>
+                    <p>Великое начало</p>
+                    <div class="command-text">Приготовься стать свидетелем моего триумфа</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section id="cta" class="cta">
+        <h2 class="cta-title">Готов доказать свою преданность?<br>Твой первый шаг...</h2>
+        <button class="seal-button" id="sealButton">Написать Госпоже</button>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="business-email">usiness: amaliagoddessyt@amail com</div>
+        <div class="footer-note">Все права защищены. Неповиновение карается.</div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Убираем активный класс со всех ссылок
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Добавляем активный класс к текущей ссылке
+                this.classList.add('active');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Анимация стрелки прокрутки
+        document.querySelector('.scroll-arrow').addEventListener('click', function() {
+            document.querySelector('#about').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // Интерактивная кнопка-печать
+        const sealButton = document.getElementById('sealButton');
+        sealButton.addEventListener('mouseenter', function() {
+            this.textContent = 'Только если ты осмелишься';
+        });
+
+        sealButton.addEventListener('mouseleave', function() {
+            this.textContent = 'Написать Госпоже';
+        });
+
+        sealButton.addEventListener('click', function() {
+            alert('Госпожа Амалия оценивает твою смелость...\n\nСвязь через официальный email: amaliagoddessyt@amail.com');
+        });
+
+        // Эффект следования за курсором
+        const cursorFollower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            cursorFollower.style.left = e.clientX + 'px';
+            cursorFollower.style.top = e.clientY + 'px';
+            cursorFollower.classList.add('visible');
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursorFollower.classList.remove('visible');
+        });
+
+        // Изменение шапки при скролле
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Применяем анимацию к элементам
+        document.querySelectorAll('.timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Секретные сообщения при клике на карточки
+        const secretMessage = document.getElementById('secretMessage');
+        const closeMessage = document.getElementById('closeMessage');
+        const interactiveCards = document.querySelectorAll('.interactive-card');
+        
+        let clickCount = 0;
+        const secretMessages = [
+            "Ты проявляешь настойчивость... это нравится Госпоже.",
+            "Второй шаг на пути к познанию Амалии. Ты упорен.",
+            "Три клика - три доказательства твоего интереса. Госпожа замечает это.",
+            "Четвертое прикосновение. Ты явно хочешь узнать больше. Может, ты достоин?"
+        ];
+        
+        interactiveCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const secretIndex = parseInt(this.getAttribute('data-secret')) - 1;
+                secretMessage.querySelector('p').textContent = secretMessages[secretIndex];
+                secretMessage.classList.add('active');
+            });
+        });
+
+        closeMessage.addEventListener('click', function() {
+            secretMessage.classList.remove('active');
+        });
+
+        // Дополнительные эффекты при наведении на элементы
+        document.querySelectorAll('.card, .timeline-content, .about-image').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Случайное мерцание элементов
+        setInterval(() => {
+            const randomElement = document.querySelectorAll('.card, .timeline-content')[Math.floor(Math.random() * document.querySelectorAll('.card, .timeline-content').length)];
+            randomElement.style.boxShadow = '0 0 15px var(--gold)';
+            setTimeout(() => {
+                randomElement.style.boxShadow = '';
+            }, 1000);
+        }, 3000);
+
+        // Проверка загрузки фото
+        const actualPhoto = document.querySelector('.actual-photo');
+        const photoPlaceholder = document.getElementById('photoPlaceholder');
+        
+        actualPhoto.onload = function() {
+            // Если фото загрузилось успешно, скрываем плейсхолдер
+            photoPlaceholder.style.display = 'none';
+        };
+        
+        actualPhoto.onerror = function() {
+            // Если фото не загрузилось, показываем плейсхолдер
+            photoPlaceholder.style.display = 'flex';
+            actualPhoto.style.display = 'none';
+        };
+
+        // Создание случайных блесток
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.floating-elements').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Создаем блестки каждые 500мс
+        setInterval(createSparkle, 500);
+
+        // Создаем линии доминирования
+        function createDominationLine() {
+            const line = document.createElement('div');
+            line.className = 'domination-line';
+            
+            const startX = Math.random() * 100;
+            const startY = Math.random() * 100;
+            const length = Math.random() * 200 + 100;
+            const angle = Math.random() * 360;
+            
+            line.style.left = startX + 'vw';
+            line.style.top = startY + 'vh';
+            line.style.width = length + 'px';
+            line.style.transform = `rotate(${angle}deg)`;
+            
+            document.querySelector('.floating-elements').appendChild(line);
+            
+            setTimeout(() => {
+                line.remove();
+            }, 5000);
+        }
+
+        // Создаем линии каждые 2 секунды
+        setInterval(createDominationLine, 2000);
+
+        // Создаем круги доминирования
+        function createDominationCircle() {
+            const circle = document.createElement('div');
+            circle.className = 'domination-circle';
+            
+            const size = Math.random() * 200 + 50;
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            
+            circle.style.width = size + 'px';
+            circle.style.height = size + 'px';
+            circle.style.left = left + 'vw';
+            circle.style.top = top + 'vh';
+            
+            document.querySelector('.floating-elements').appendChild(circle);
+            
+            setTimeout(() => {
+                circle.remove();
+            }, 8000);
+        }
+
+        // Создаем круги каждые 3 секунды
+        setInterval(createDominationCircle, 3000);
+    </script>
+</body>
+</html>
